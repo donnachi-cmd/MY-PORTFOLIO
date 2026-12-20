@@ -1,13 +1,220 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Little Pixel World | Developer Portfolio</title>
+  <meta name="description" content="A cozy pixel-art portfolio of an aspiring web developer.">
+  <!-- Fonts: pixel fonts for headings, Nunito for easy-to-read paragraphs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <h1>Hello! Welcome to My Portfolio</h1>
+<!-- PIXEL ART LIBRARY: each <symbol> is a tiny picture drawn with squares.
+     Anywhere on the page we can reuse it with <use href="#name">. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 7 6"><path fill="#F2A6B3" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></symbol>
+  <symbol id="star" viewBox="0 0 7 7"><path fill="#F2A6B3" d="M3 0h1v2H3zM0 3h7v1H0zM2 2h3v3H2zM3 5h1v2H3z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 14 5"><path fill="#F8F5E9" d="M3 0h4v1H3zM2 1h7v1H2zM0 2h14v2H0zM1 4h12v1H1z"/></symbol>
+  <symbol id="flower" viewBox="0 0 7 9">
+    <path fill="#F2A6B3" d="M2 0h3v5H2zM0 1h7v3H0z"/><path fill="#F8F5E9" d="M3 2h1v1H3z"/>
+    <path fill="#86A873" d="M3 5h1v4H3zM1 7h2v1H1zM4 6h2v1H4z"/>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 12 16">
+    <path fill="#86A873" d="M3 0h6v1H3zM1 1h10v2H1zM0 3h12v5H0zM1 8h10v2H1z"/>
+    <path fill="#C7DDB4" d="M3 2h2v1H3zM2 4h2v1H2zM7 5h2v1H7z"/><path fill="#8B6348" d="M5 10h2v6H5z"/>
+  </symbol>
+  <symbol id="cottage" viewBox="0 0 20 18">
+    <path fill="#F2A6B3" d="M8 0h4v1H8zM6 1h8v1H6zM4 2h12v1H4zM2 3h16v1H2zM0 4h20v2H0z"/>
+    <path fill="#8B6348" d="M2 6h16v12H2z"/><path fill="#49372D" d="M2 10h16v1H2zM2 14h16v1H2zM8 11h4v7H8z"/>
+    <path fill="#C7DDB4" d="M3 7h4v3H3zM13 7h4v3h-4z"/><path fill="#F8F5E9" d="M11 14h1v1h-1z"/>
+  </symbol>
+  <symbol id="player" viewBox="0 0 8 12">
+    <path fill="#49372D" d="M1 0h6v2H1z"/><path fill="#F8D5D9" d="M1 2h6v3H1zM0 5h1v3H0zM7 5h1v3H7z"/>
+    <path fill="#49372D" d="M2 3h1v1H2zM5 3h1v1H5z"/><path fill="#86A873" d="M1 5h6v4H1z"/><path fill="#8B6348" d="M2 9h2v3H2zM4 9h2v3H4z"/>
+  </symbol>
+</svg>
 
-    <p>This is my first website.</p>
+<a class="skip" href="#about">Skip to content</a>
 
+<!-- NAVIGATION: looks like a wooden inventory bar -->
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Go to top"><svg class="ico" viewBox="0 0 8 12"><use href="#player"/></svg><span>PIXEL WORLD</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">MENU</button>
+  <ul class="menu" id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch between day and night" aria-pressed="false">&#9728;</button>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero" id="home">
+  <div class="clouds" aria-hidden="true">
+    <svg class="cloud c1" viewBox="0 0 14 5"><use href="#cloud"/></svg>
+    <svg class="cloud c2" viewBox="0 0 14 5"><use href="#cloud"/></svg>
+    <svg class="cloud c3" viewBox="0 0 14 5"><use href="#cloud"/></svg>
+    <svg class="float s1" viewBox="0 0 7 7"><use href="#star"/></svg>
+    <svg class="float s2" viewBox="0 0 7 6"><use href="#heart"/></svg>
+    <svg class="float s3" viewBox="0 0 7 7"><use href="#star"/></svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="card px reveal">
+      <p class="label">HELLO, PLAYER!</p>
+      <h1>[YOUR NAME]</h1>
+      <p class="welcome">Welcome to my little corner of the internet.</p>
+      <p class="title">Aspiring Web Developer | Future Software Engineer</p>
+      <p>I'm an aspiring developer who loves creating things, learning new technologies, and turning ideas into reality &mdash; one line of code at a time.</p>
+      <div class="btns">
+        <a class="btn" href="#about">EXPLORE MY WORLD</a>
+        <a class="btn pink" href="#projects">VIEW MY PROJECTS</a>
+      </div>
+    </div>
+    <aside class="status px reveal" aria-label="Player status">
+      <p>PLAYER: [YOUR NAME]</p>
+      <p>CLASS: Developer in Progress</p>
+      <p>LEVEL: Beginner</p>
+      <p>STATUS: Currently Learning</p>
+      <p class="hearts" aria-hidden="true"><svg viewBox="0 0 7 6"><use href="#heart"/></svg><svg viewBox="0 0 7 6"><use href="#heart"/></svg><svg viewBox="0 0 7 6"><use href="#heart"/></svg></p>
+    </aside>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <svg class="t1 sway-none" viewBox="0 0 12 16"><use href="#tree"/></svg>
+    <svg class="house" viewBox="0 0 20 18"><use href="#cottage"/></svg>
+    <svg class="t2" viewBox="0 0 12 16"><use href="#tree"/></svg>
+    <svg class="hero-player" viewBox="0 0 8 12"><use href="#player"/></svg>
+    <svg class="fl f1 sway" viewBox="0 0 7 9"><use href="#flower"/></svg>
+    <svg class="fl f2 sway" viewBox="0 0 7 9"><use href="#flower"/></svg>
+    <svg class="fl f3 sway" viewBox="0 0 7 9"><use href="#flower"/></svg>
+    <svg class="fl f4 sway" viewBox="0 0 7 9"><use href="#flower"/></svg>
+  </div>
+  <div class="grass"></div>
+</section>
+
+<!-- 2. ABOUT -->
+<section id="about" class="section">
+  <h2 class="reveal">ABOUT ME</h2>
+  <p class="sub reveal">My character profile</p>
+  <div class="about-grid">
+    <div class="profile px reveal">
+      <div class="avatar px"><svg viewBox="0 0 8 12" role="img" aria-label="Pixel avatar placeholder"><use href="#player"/></svg></div>
+      <h3>CHARACTER PROFILE</h3>
+      <ul class="stats">
+        <li><b>Name:</b> [YOUR NAME]</li>
+        <li><b>Role:</b> Aspiring Developer</li>
+        <li><b>Current Quest:</b> Learning Web Development</li>
+        <li><b>Favorite Activity:</b> Building Creative Projects</li>
+        <li><b>Current Mission:</b> Becoming a Better Developer</li>
+      </ul>
+    </div>
+    <div class="story reveal">
+      <h3>Hi, I'm [YOUR NAME]!</h3>
+      <p>I'm just starting out in web development and I love making small things that look good and work well. Right now I'm practicing HTML, CSS, and JavaScript, and learning how to save my work with Git and GitHub.</p>
+      <h3>Interests</h3>
+      <p>Cozy games, pixel art, building little websites, and learning something new every week.</p>
+      <h3>Fun facts</h3>
+      <ul class="facts">
+        <li><svg viewBox="0 0 7 6"><use href="#heart"/></svg> Replace this with a fun fact about you.</li>
+        <li><svg viewBox="0 0 7 7"><use href="#star"/></svg> Replace this with your favorite game or snack.</li>
+        <li><svg viewBox="0 0 7 6"><use href="#heart"/></svg> Replace this with something you want to build next.</li>
+      </ul>
+      <div class="slots" aria-hidden="true"><span class="slot"></span><span class="slot"><svg viewBox="0 0 7 9"><use href="#flower"/></svg></span><span class="slot"><svg viewBox="0 0 7 6"><use href="#heart"/></svg></span><span class="slot"></span><span class="slot"><svg viewBox="0 0 7 7"><use href="#star"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 3. SKILLS -->
+<section id="skills" class="section">
+  <h2 class="reveal">MY INVENTORY</h2>
+  <p class="sub reveal">Tools I'm learning to use</p>
+  <ul class="inventory">
+    <li class="item px reveal"><span class="slot big g">&lt;/&gt;</span><h3>HTML</h3><p>Builds the structure of a web page.</p></li>
+    <li class="item px reveal"><span class="slot big p">{ }</span><h3>CSS</h3><p>Adds colors, layout, and style.</p></li>
+    <li class="item px reveal"><span class="slot big w">JS</span><h3>JavaScript</h3><p>Makes pages interactive.</p></li>
+    <li class="item px reveal"><span class="slot big g">&#9095;</span><h3>Git</h3><p>Saves versions of my code.</p></li>
+    <li class="item px reveal"><span class="slot big p">GH</span><h3>GitHub</h3><p>Stores and shares my projects online.</p></li>
+  </ul>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 4. PROJECTS -->
+<section id="projects" class="section">
+  <h2 class="reveal">MY LITTLE BUILDS</h2>
+  <p class="sub reveal">Every great world starts with a single block.</p>
+  <div class="board">
+    <article class="project px reveal">
+      <div class="thumb"><svg class="a" viewBox="0 0 20 18"><use href="#cottage"/></svg><svg class="b" viewBox="0 0 7 9"><use href="#flower"/></svg><i></i></div>
+      <h3>Personal Portfolio Website</h3>
+      <p>A cozy pixel-art website that introduces me and shows my work.</p>
+      <p class="tech">HTML &bull; CSS &bull; JavaScript</p>
+      <div class="btns"><a class="btn small" href="https://github.com/YOUR-USERNAME/MY-PORTFOLIO" target="_blank" rel="noopener">GITHUB</a><a class="btn small pink" href="https://YOUR-USERNAME.github.io/MY-PORTFOLIO/" target="_blank" rel="noopener">LIVE DEMO</a></div>
+    </article>
+    <article class="project px reveal">
+      <div class="thumb"><svg class="a" viewBox="0 0 12 16"><use href="#tree"/></svg><svg class="b" viewBox="0 0 7 6"><use href="#heart"/></svg><i></i></div>
+      <h3>To-Do List Application</h3>
+      <p>Add, finish, and remove tasks to keep each day organized.</p>
+      <p class="tech">HTML &bull; CSS &bull; JavaScript</p>
+      <div class="btns"><a class="btn small" href="https://github.com/YOUR-USERNAME/todo-list" target="_blank" rel="noopener">GITHUB</a><a class="btn small pink" href="https://YOUR-USERNAME.github.io/todo-list/" target="_blank" rel="noopener">LIVE DEMO</a></div>
+    </article>
+    <article class="project px reveal">
+      <div class="thumb"><svg class="a" viewBox="0 0 7 7"><use href="#star"/></svg><svg class="b" viewBox="0 0 7 9"><use href="#flower"/></svg><i></i></div>
+      <h3>Simple Calculator</h3>
+      <p>A calculator that handles basic math: add, subtract, multiply, divide.</p>
+      <p class="tech">HTML &bull; CSS &bull; JavaScript</p>
+      <div class="btns"><a class="btn small" href="https://github.com/YOUR-USERNAME/calculator" target="_blank" rel="noopener">GITHUB</a><a class="btn small pink" href="https://YOUR-USERNAME.github.io/calculator/" target="_blank" rel="noopener">LIVE DEMO</a></div>
+    </article>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 5. CONTACT -->
+<section id="contact" class="section">
+  <h2 class="reveal">SEND ME A MESSAGE</h2>
+  <p class="sub reveal">Have an idea, question, or project in mind? Let's create something awesome together!</p>
+  <div class="mail">
+    <form class="px reveal" id="form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="message" rows="5" required></textarea>
+      <button class="btn" type="submit">SEND MESSAGE</button>
+      <p class="note">This opens your email app with the message filled in. There is no server behind this form.</p>
+      <p id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="links reveal">
+      <li><a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GITHUB</a></li>
+      <li><a class="btn pink" href="https://www.linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener">LINKEDIN</a></li>
+      <li><a class="btn" href="mailto:your.email@example.com">EMAIL</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="grass"></div>
+  <div class="foot-in">
+    <p class="decor" aria-hidden="true"><svg viewBox="0 0 7 9"><use href="#flower"/></svg><svg viewBox="0 0 7 7"><use href="#star"/></svg><svg viewBox="0 0 7 9"><use href="#flower"/></svg></p>
+    <p>Made with &#9825;, creativity, and lots of coffee.</p>
+    <p class="copy">&copy; <span id="year">2026</span> [YOUR NAME]. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top" hidden>&#9650;</button>
+<script src="script.js"></script>
 </body>
 </html>
